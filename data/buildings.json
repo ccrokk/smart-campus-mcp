@@ -1,0 +1,46 @@
+{
+  "buildings": [
+    {
+      "building_id": "LIB001",
+      "building_name": "Library",
+      "available_rooms": [
+        {
+          "room_id": "L101",
+          "capacity": 4,
+          "status": "available"
+        },
+        {
+          "room_id": "L102",
+          "capacity": 6,
+          "status": "occupied"
+        },
+        {
+          "room_id": "L103",
+          "capacity": 8,
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "building_id": "ENG001",
+      "building_name": "Engineering Building",
+      "available_rooms": [
+        {
+          "room_id": "E201",
+          "capacity": 10,
+          "status": "available"
+        },
+        {
+          "room_id": "E202",
+          "capacity": 12,
+          "status": "available"
+        },
+        {
+          "room_id": "E203",
+          "capacity": 15,
+          "status": "occupied"
+        }
+      ]
+    }
+  ]
+}
