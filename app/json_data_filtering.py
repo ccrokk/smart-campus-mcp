@@ -18,6 +18,8 @@ def find_study_rooms(building: str) -> list:
     with open("data/buildings.json", "r") as buildings:
         buildings_data = json.load(buildings)
 
+    filtered_buildings = []
+
     for building_data in buildings_data["buildings"]:
        if building_data["building_name"] == building:
             filtered_buildings = [building_data]

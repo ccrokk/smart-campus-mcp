@@ -1,0 +1,64 @@
+{
+  "locations": [
+    {
+      "name": "Library",
+      "building_code": "LIB",
+      "description": "Main library and study spaces"
+    },
+    {
+      "name": "Engineering Building",
+      "building_code": "ENG",
+      "description": "Engineering and IT classrooms"
+    },
+    {
+      "name": "Student Hub",
+      "building_code": "HUB",
+      "description": "Student services and administration"
+    },
+    {
+      "name": "Cafeteria",
+      "building_code": "CAF",
+      "description": "Food court and seating area"
+    },
+    {
+      "name": "Sports Centre",
+      "building_code": "SPC",
+      "description": "Indoor courts and gym facilities"
+    }
+  ],
+  "routes": [
+    {
+      "from": "Library",
+      "to": "Engineering Building",
+      "walking_time_minutes": 5,
+      "landmarks": [
+        "Student Hub",
+        "Central Courtyard"
+      ]
+    },
+    {
+      "from": "Library",
+      "to": "Cafeteria",
+      "walking_time_minutes": 3,
+      "landmarks": [
+        "Central Courtyard"
+      ]
+    },
+    {
+      "from": "Engineering Building",
+      "to": "Sports Centre",
+      "walking_time_minutes": 7,
+      "landmarks": [
+        "Main Oval"
+      ]
+    },
+    {
+      "from": "Student Hub",
+      "to": "Library",
+      "walking_time_minutes": 2,
+      "landmarks": [
+        "Information Desk"
+      ]
+    }
+  ]
+}

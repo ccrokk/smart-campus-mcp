@@ -1,3 +1,4 @@
+from email import header
 import json
 import argparse
 import os
@@ -10,6 +11,10 @@ import json_data_filtering
 
 load_dotenv()
 mcp = FastMCP(name="Smart Campus Assistant")
+
+# ---------------------------------------------------------------------------
+# 1. Tools
+# ---------------------------------------------------------------------------
 
 @mcp.tool()
 def find_study_rooms(building: str) -> list:
@@ -40,6 +45,73 @@ def get_campus_events() -> list:
 
     return events
 
+# ---------------------------------------------------------------------------
+# 2. Resources
+# ---------------------------------------------------------------------------
+
+
+@mcp.resource("campus://reference/events", mime_type="application/markdown")
+def get_campus_events_resource() ->str:
+    """
+    Get the campus events resource.
+
+    Returns:
+        list: A list of all campus events.
+    """
+    header = """#All campus events
+| Title | Category | Date | Location |
+| --- | --- | --- | --- |    
+"""
+    with open("data/campus_events.json", "r") as events:
+        events_data = json.load(events)
+        for event in events_data["events"]:
+            header += f"| {event['title']} | {event['category']} | {event['date']} | {event['location']} |\n"
+    return header
+
+@mcp.resource("campus://reference/buildings", mime_type="application/markdown")
+def get_campus_buildings_resource() ->str:
+    """
+    Get the campus buildings resource.
+
+    Returns:
+        list: A list of all campus buildings.
+    """
+    header = """#All campus buildings
+| Building Name | Description |
+| --- | --- |  
+"""
+    with open("data/campus_map.json", "r") as buildings:
+        buildings_data = json.load(buildings)
+        for building in buildings_data["locations"]:
+            header += f"| {building['name']} | {building['description']} |\n"
+    return header
+
+# ---------------------------------------------------------------------------
+# 3. Prompts
+# ---------------------------------------------------------------------------
+
+@mcp.prompt()
+def navigate_campus() -> str:
+    """
+    Prompt for navigating the campus.
+    
+    Returns:
+        str: A prompt for navigating the campus.
+    """
+           
+    return "You are a helpful assistant that provides information about the campus, including available study rooms and upcoming events. You can also provide information about campus buildings and their locations."
+
+@mcp.prompt()
+def navigate_assistant(from_location: str, to_location: str) -> str:
+            """
+            Generate routing instructions between campus locations.
+            
+            Args:
+                from_location (str): The starting location.
+                to_location (str): The destination location."""
+            
+            return f"You are a helpful assistant that provides directions from {from_location} to {to_location} on the campus. Please provide clear and concise directions."
+            
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--transport", choices=("http", "stdio"), default="http")
