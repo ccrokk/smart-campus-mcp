@@ -34,7 +34,7 @@ def find_study_rooms(building: str) -> list:
     return available_rooms
 
 @mcp.tool()
-def get_campus_events() -> list:
+def get_upcomingcampus_events() -> list:
     """
     Get upcoming campus events.
     
@@ -121,4 +121,4 @@ if __name__ == "__main__":
     if args.transport == "stdio":
         mcp.run(transport="stdio")
     else:
-        mcp.run(transport="http", host=args.host, port=args.port, stateless_http=True)
+        mcp.run(transport="streamable-http", host=args.host, port=args.port, stateless_http=True)

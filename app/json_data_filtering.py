@@ -8,7 +8,7 @@ def find_study_rooms(building: str) -> list:
     Args:
         building (str): The name of the building to search for study rooms.
     """
-    building = building.strip()
+    building = building.strip().lower()
     print(f"building name: {building}")
 
     if not building:
@@ -21,7 +21,7 @@ def find_study_rooms(building: str) -> list:
     filtered_buildings = []
 
     for building_data in buildings_data["buildings"]:
-       if building_data["building_name"] == building:
+       if building_data["building_name"].lower() == building:
             filtered_buildings = [building_data]
             break
     

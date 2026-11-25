@@ -23,7 +23,7 @@
     },
     {
       "building_id": "ENG001",
-      "building_name": "Engineering Building",
+      "building_name": "Engineering",
       "available_rooms": [
         {
           "room_id": "E201",
