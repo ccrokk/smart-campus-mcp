@@ -13,7 +13,9 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-SERVER_URL = "http://127.0.0.1:8000/mcp"
+#SERVER_URL = "http://127.0.0.1:8000/mcp"
+
+SERVER_URL = "https://smart-campus-mcp.onrender.com/mcp"
 
 load_dotenv(Path(__file__).with_name(".env"))
 LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "").strip().lower()
