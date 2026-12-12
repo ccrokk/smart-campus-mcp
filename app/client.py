@@ -70,9 +70,11 @@ class MCPChatbot:
             client = Client(server)
         self.client = client
         self.available_tools = []
+        self.available_resources = {}
         self.conversation = [{"role": "system", "content": system_prompt or (
             "You are a smart campus assistant. Use Australian English. "
-            "Do not invent campus data. Ask for a building when it is missing."
+            "Do not invent campus data. Ask for a building when it is missing. "
+            "Read campus resources when they are relevant to the user's question."
         )}]
 
     def validate_settings(self):
@@ -102,8 +104,60 @@ class MCPChatbot:
             for tool in tools
         ]
 
+    async def list_resources_for_llm(self, client=None):
+        """Expose MCP resources as an LLM-callable reader."""
+        client = self.client if client is None else client
+        resources = await client.list_resources()
+        self.available_resources = {
+            str(resource.uri): resource for resource in resources
+        }
+        if not self.available_resources:
+            return []
+
+        resource_details = []
+        for uri, resource in self.available_resources.items():
+            description = resource.description or resource.name
+            resource_details.append(f"- {uri}: {description}")
+
+        return [{
+            "type": "function",
+            "function": {
+                "name": "read_mcp_resource",
+                "description": (
+                    "Read a campus reference resource when it contains information "
+                    "needed to answer the user's question. Available resources:\n"
+                    + "\n".join(resource_details)
+                ),
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "uri": {
+                            "type": "string",
+                            "enum": list(self.available_resources),
+                        }
+                    },
+                    "required": ["uri"],
+                    "additionalProperties": False,
+                },
+            },
+        }]
+
     async def execute_tool(self, tool_name, tool_args):
         """Check the discovered tool name, invoke MCP and return text to the LLM."""
+        if tool_name == "read_mcp_resource":
+            uri = tool_args.get("uri")
+            if uri not in self.available_resources:
+                raise ValueError(f"Resource was not discovered on this server: {uri}")
+            contents = await self.client.read_resource(uri)
+            text = "\n".join(
+                content.text
+                for content in contents
+                if getattr(content, "text", None) is not None
+            )
+            if not text:
+                raise ValueError(f"Resource returned no text content: {uri}")
+            return text
+
         tool_names = {tool["function"]["name"] for tool in self.available_tools}
         if tool_name not in tool_names:
             raise ValueError(f"Tool was not discovered on this server: {tool_name}")
@@ -115,13 +169,12 @@ class MCPChatbot:
         """Open one MCP client and discover its tools."""
         connection = self.client if client is None else client
         async with connection:
-            if client is None:
-                tools = self.available_tools = await self.list_tools_for_llm()
-            else:
-                tools = await self.list_tools_for_llm(client)
+            tools = await self.list_tools_for_llm(connection)
+            tools.extend(await self.list_resources_for_llm(connection))
+            self.available_tools = tools
             tool_names = {tool["function"]["name"] for tool in tools}
             if not tool_names:
-                raise ValueError("The server did not publish any tools.")
+                raise ValueError("The server did not publish any tools or resources.")
             print("Connected to server with tools:", sorted(tool_names))
             yield tools  # Keep the client open until the caller leaves this context.
 

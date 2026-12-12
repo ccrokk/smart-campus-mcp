@@ -20,6 +20,8 @@ Resources provide campus reference information:
 - **`campus://reference/events`** — a Markdown table of all events in the sample event data.
 - **`campus://reference/buildings`** — a Markdown table of the locations and descriptions in the campus map data.
 
+The chatbot discovers server resources at connection time and gives the model a `read_mcp_resource` function. When a question needs one, the model calls that function and the client reads the selected resource from the MCP server.
+
 ### Prompts
 
 Prompts help an MCP client start campus-related conversations:
