@@ -3,6 +3,7 @@
     {
       "building_id": "LIB001",
       "building_name": "Library",
+      "description": "Main library and study spaces",
       "available_rooms": [
         {
           "room_id": "L101",
@@ -24,6 +25,7 @@
     {
       "building_id": "ENG001",
       "building_name": "Engineering",
+      "description": "Engineering and IT classrooms",
       "available_rooms": [
         {
           "room_id": "E201",
