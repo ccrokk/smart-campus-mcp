@@ -80,7 +80,7 @@ def get_campus_buildings_resource() ->str:
 | Building Name | Description |
 | --- | --- |  
 """
-    with open("data/campus_map.json", "r") as buildings:
+    with open("data/buildings.json", "r") as buildings:
         buildings_data = json.load(buildings)
         for building in buildings_data["locations"]:
             header += f"| {building['name']} | {building['description']} |\n"
