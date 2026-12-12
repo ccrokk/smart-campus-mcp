@@ -68,10 +68,10 @@ def get_campus_events_resource() ->str:
             header += f"| {event['title']} | {event['category']} | {event['date']} | {event['location']} |\n"
     return header
 
-@mcp.resource("campus://reference/campus", mime_type="application/markdown")
+@mcp.resource("campus://reference/buildings", mime_type="application/markdown")
 def get_campus_buildings_resource() ->str:
     """
-    Get the campus map resource.
+    Get the buildings resource.
 
     Returns:
         list: A list of all campus buildings.
@@ -80,10 +80,10 @@ def get_campus_buildings_resource() ->str:
 | Building Name | Description |
 | --- | --- |  
 """
-    with open("data/campus_map.json", "r") as buildings:
+    with open("data/buildings.json", "r") as buildings:
         buildings_data = json.load(buildings)
-        for building in buildings_data["locations"]:
-            header += f"| {building['name']} | {building['description']} |\n"
+        for building in buildings_data["buildings"]:
+            header += f"| {building['building_name']} | {building['description']} |\n"
     return header
 
 # ---------------------------------------------------------------------------
